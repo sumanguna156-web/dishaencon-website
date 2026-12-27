@@ -15,7 +15,6 @@ export interface ServiceItem {
   description: string;
   highlights: string[];
   image: string;
-  modelType: 'tower' | 'rowhouse' | 'road' | 'waterproof' | 'interior' | 'farmhouse' | 'management' | 'budget';
 }
 
 export interface IndustrialItem {
@@ -25,7 +24,7 @@ export interface IndustrialItem {
   subtitle: string;
   description: string;
   specs: { label: string; value: string }[];
-  modelMode: 'machine' | 'shed' | 'pipeline' | 'infra' | 'etp' | 'pile';
+  photoId: number;
   accent: string;
 }
 
@@ -163,7 +162,6 @@ export const CIVIL_SERVICES: ServiceItem[] = [
       'Complete project lifecycle management from planning, scheduling, execution, and monitoring to ensure timely and cost-effective delivery.',
     highlights: ['End-to-End PMC Governance', 'Critical Path Scheduling', 'Multi-Stakeholder Reporting'],
     image: '/media/service3.webp',
-    modelType: 'management',
   },
   {
     id: 'construction-management',
@@ -174,7 +172,6 @@ export const CIVIL_SERVICES: ServiceItem[] = [
       'Efficient handling of site operations, manpower, and materials to ensure smooth and uninterrupted construction processes.',
     highlights: ['On-Site Execution Control', 'Manpower & Fleet Allocation', 'Zero-Bottleneck Logistics'],
     image: '/media/service0.webp',
-    modelType: 'tower',
   },
   {
     id: 'planning-budgeting',
@@ -185,7 +182,6 @@ export const CIVIL_SERVICES: ServiceItem[] = [
       'Developing a detailed financial plan that outlines all costs associated with a construction project, ensuring efficient resource allocation and timely completion while adhering to budget constraints.',
     highlights: ['Granular Cost Forecasting', 'Resource Optimization', 'Strict Budget Adherence'],
     image: '/media/service3.webp',
-    modelType: 'budget',
   },
   {
     id: 'building-construction',
@@ -196,7 +192,6 @@ export const CIVIL_SERVICES: ServiceItem[] = [
       'Residential and commercial construction focused on structural design, material quality, and everyday functionality to create enduring living and working spaces.',
     highlights: ['RCC Framed Structures', 'Multi-Storey Residences', 'Commercial Complexes'],
     image: '/media/service1.webp',
-    modelType: 'tower',
   },
   {
     id: 'row-house-bungalow',
@@ -207,7 +202,6 @@ export const CIVIL_SERVICES: ServiceItem[] = [
       'Building series of attached homes and bespoke individual bungalows with private entrances, smart space utilization, and custom architectural finishes.',
     highlights: ['Bespoke Villa Architecture', 'Shared-Wall Row Schemes', 'Turnkey Civil + Finishing'],
     image: '/media/project12.webp',
-    modelType: 'rowhouse',
   },
   {
     id: 'roads-infrastructure',
@@ -218,7 +212,6 @@ export const CIVIL_SERVICES: ServiceItem[] = [
       'Development of durable transportation networks including internal and arterial roads, bridges, storm drainage, and utility corridors to improve connectivity.',
     highlights: ['Asphalt & Concrete Roads', 'Bridges & Culverts', 'Stormwater & Utility Ducts'],
     image: '/media/service2.webp',
-    modelType: 'road',
   },
   {
     id: 'waterproofing',
@@ -229,7 +222,6 @@ export const CIVIL_SERVICES: ServiceItem[] = [
       'Engineered protection for terraces, basements, podiums, and wet zones by preventing water infiltration, preserving structural steel and concrete durability.',
     highlights: ['Elastomeric & Membrane Systems', 'Terrace & Basement Sealing', 'Zero-Leakage Testing'],
     image: '/media/project7.webp',
-    modelType: 'waterproof',
   },
   {
     id: 'interior-fitout',
@@ -240,7 +232,6 @@ export const CIVIL_SERVICES: ServiceItem[] = [
       'Precision design and installation of flooring, acoustic partitions, walls, lighting, and custom joinery—transforming raw shells into refined functional spaces.',
     highlights: ['Flooring & False Ceilings', 'Lighting & MEP Coordination', 'Turnkey Commercial & Home Interiors'],
     image: '/media/project10.webp',
-    modelType: 'interior',
   },
   {
     id: 'farmhouse-development',
@@ -251,7 +242,6 @@ export const CIVIL_SERVICES: ServiceItem[] = [
       'Designing and constructing private retreat estates in scenic semi-rural landscapes with expansive living pavilions, pools, hardscaping, and nature integration.',
     highlights: ['Site Grading & Landscaping', 'Pool & Deck Civil Works', 'Luxury Estate Execution'],
     image: '/media/project21.webp',
-    modelType: 'farmhouse',
   },
 ];
 
@@ -268,7 +258,7 @@ export const INDUSTRIAL_SERVICES: IndustrialItem[] = [
       { label: 'Precision', value: 'Anchor Bolt & Grout Alignment' },
       { label: 'Grade', value: 'Heavy Rebar & High-MPA Concrete' },
     ],
-    modelMode: 'machine',
+    photoId: 11,
     accent: '#f59e0b',
   },
   {
@@ -283,7 +273,7 @@ export const INDUSTRIAL_SERVICES: IndustrialItem[] = [
       { label: 'Flooring', value: 'Heavy-Duty Industrial Trimix Slabs' },
       { label: 'Clear Span', value: 'Column-Free Logistics Bays' },
     ],
-    modelMode: 'shed',
+    photoId: 9,
     accent: '#fb923c',
   },
   {
@@ -298,7 +288,7 @@ export const INDUSTRIAL_SERVICES: IndustrialItem[] = [
       { label: 'Allied Civil', value: 'Thrust Blocks & Pipe Sleepers' },
       { label: 'Priority', value: 'Leak-Free Flow & Safety Testing' },
     ],
-    modelMode: 'pipeline',
+    photoId: 24,
     accent: '#38bdf8',
   },
   {
@@ -313,7 +303,7 @@ export const INDUSTRIAL_SERVICES: IndustrialItem[] = [
       { label: 'Logistics', value: 'Heavy-Axle Internal Roads' },
       { label: 'Delivery', value: 'Single-Point PMC Accountability' },
     ],
-    modelMode: 'infra',
+    photoId: 22,
     accent: '#fbbf24',
   },
   {
@@ -328,7 +318,7 @@ export const INDUSTRIAL_SERVICES: IndustrialItem[] = [
       { label: 'Protection', value: 'Chemical-Resistant Waterproofing' },
       { label: 'Impact', value: 'Zero-Discharge & Water Reuse' },
     ],
-    modelMode: 'etp',
+    photoId: 23,
     accent: '#22d3ee',
   },
   {
@@ -343,7 +333,7 @@ export const INDUSTRIAL_SERVICES: IndustrialItem[] = [
       { label: 'Testing', value: 'Pile Integrity & Load Verification' },
       { label: 'Strength', value: 'Strata-to-Bedrock Load Transfer' },
     ],
-    modelMode: 'pile',
+    photoId: 8,
     accent: '#f97316',
   },
 ];

@@ -1,11 +1,8 @@
-import { lazy, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, X } from 'lucide-react';
 import { CIVIL_SERVICES, EXPERTISE_HEXAGONS } from '../data/brochureData';
-import { ExpertiseHex3D } from '../components/three/ExpertiseHex3D';
-import { ScenePreview } from '../components/ScenePreview';
-
-const ServiceMorph3D = lazy(() => import('../components/three/ServiceMorph3D').then(module => ({ default: module.ServiceMorph3D })));
+import { ExpertiseGrid } from '../components/ExpertiseGrid';
 
 export function ServicesPage() {
   const details = useRef<HTMLDialogElement>(null);
@@ -23,7 +20,7 @@ export function ServicesPage() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900">
-      {/* SECTION 1: 7-Hexagon 3D Expertise Matrix (Brochure Page 3) */}
+      {/* SECTION 1: 7-Hexagon Expertise Matrix (Brochure Page 3) */}
       <section className="border-b border-slate-200 bg-[#0d1419] pt-28 pb-16 text-white">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -42,7 +39,7 @@ export function ServicesPage() {
 
           <div className="mt-10 grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <ExpertiseHex3D
+              <ExpertiseGrid
                 items={EXPERTISE_HEXAGONS}
                 activeId={activeHexId}
                 onSelect={setActiveHexId}
@@ -89,7 +86,7 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* SECTION 2: Blueprint Studio — Sticky 3D Morph + 9 Civil/Management/Residential Services */}
+      {/* SECTION 2: 9 Civil/Management/Residential Services */}
       <section className="bg-blueprint-grid-light py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -182,14 +179,10 @@ export function ServicesPage() {
               })}
             </div>
 
-            {/* Right Sticky 3D Morph + Site Photo */}
-            <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-6">
-              <ScenePreview height="h-[320px]" photo="/media/service3.webp">
-              <ServiceMorph3D activeService={activeService} />
-            </ScenePreview>
-
+            {/* Right Sticky Site Photo */}
+            <div className="lg:sticky lg:top-24 lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
-                <div className="relative h-56 overflow-hidden">
+                <div className="relative h-72 lg:h-[420px] overflow-hidden">
                   <img
                     src={activeService.image}
                     alt={activeService.title}

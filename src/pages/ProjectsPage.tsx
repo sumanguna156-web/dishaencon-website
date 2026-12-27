@@ -1,10 +1,8 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Grid, Layers, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/brochureData';
-import { TiltSpotlightCard } from '../components/TiltSpotlightCard';
-
-const ProjectsCylinder3D = lazy(() => import('../components/three/ProjectsCylinder3D').then(module => ({ default: module.ProjectsCylinder3D })));
+import { SpotlightCard } from '../components/SpotlightCard';
 
 const CATEGORIES = [
   'All',
@@ -16,7 +14,6 @@ const CATEGORIES = [
 
 export function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>('All');
-  const [viewMode, setViewMode] = useState<'grid' | '3d'>('grid');
   const [params, setParams] = useSearchParams();
   const selectedProject = PROJECTS.find(project => project.id === Number(params.get('photo')));
   function setSelectedProject(project: ProjectItem | null) {
@@ -58,34 +55,6 @@ export function ProjectsPage() {
               Project <span className="text-amber-400">gallery</span>
             </h1>
           </div>
-
-          {/* Grid vs 3D Cylinder Toggle */}
-          <div className="inline-flex w-fit rounded-2xl border border-white/15 bg-white/5 p-1">
-            <button
-              type="button"
-              onClick={() => setViewMode('grid')}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                viewMode === 'grid'
-                  ? 'bg-amber-500 text-slate-950'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Grid className="h-3.5 w-3.5" />
-              Grid
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('3d')}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                viewMode === '3d'
-                  ? 'bg-amber-500 text-slate-950'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Layers className="h-3.5 w-3.5" />
-              3D gallery
-            </button>
-          </div>
         </div>
 
         {/* Category Filters */}
@@ -113,43 +82,37 @@ export function ProjectsPage() {
 
         {/* Gallery Body */}
         <div className="mt-10">
-          {viewMode === '3d' ? (
-            <Suspense fallback={<p>Loading 3D gallery…</p>}>
-              <ProjectsCylinder3D projects={filtered} onSelect={setSelectedProject} />
-            </Suspense>
-          ) : (
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((project) => (
-                <TiltSpotlightCard
-                  key={project.id}
-                  cursorLabel="INSPECT"
-                  onClick={() => setSelectedProject(project)}
-                  className="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#131a20]"
-                >
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full border border-white/15 bg-black/65 px-2.5 py-1 font-mono-tech text-[10px] text-amber-300 backdrop-blur">
-                      #{String(project.id).padStart(2, '0')} · {project.category}
-                    </span>
-                  </div>
-                  <div className="relative z-10 p-5">
-                    <h2 className="font-display text-lg font-bold text-white group-hover:text-amber-300">
-                      {project.title}
-                    </h2>
-                    <p className="mt-1 text-xs text-slate-400">
-                      {project.caption}
-                    </p>
-                  </div>
-                </TiltSpotlightCard>
-              ))}
-            </div>
-          )}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((project) => (
+              <SpotlightCard
+                key={project.id}
+                cursorLabel="INSPECT"
+                onClick={() => setSelectedProject(project)}
+                className="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#131a20]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+                  <span className="absolute top-3 left-3 rounded-full border border-white/15 bg-black/65 px-2.5 py-1 font-mono-tech text-[10px] text-amber-300 backdrop-blur">
+                    #{String(project.id).padStart(2, '0')} · {project.category}
+                  </span>
+                </div>
+                <div className="relative z-10 p-5">
+                  <h2 className="font-display text-lg font-bold text-white group-hover:text-amber-300">
+                    {project.title}
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-400">
+                    {project.caption}
+                  </p>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
         </div>
       </div>
 
