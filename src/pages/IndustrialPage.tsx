@@ -1,15 +1,14 @@
-import { lazy, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Cpu, Factory } from 'lucide-react';
-import { INDUSTRIAL_SERVICES } from '../data/brochureData';
-import { ScenePreview } from '../components/ScenePreview';
-
-const IndustrialLab3D = lazy(() => import('../components/three/IndustrialLab3D').then(module => ({ default: module.IndustrialLab3D })));
+import { INDUSTRIAL_SERVICES, PROJECTS } from '../data/brochureData';
+import { SitePhoto } from '../components/SitePhoto';
 
 export function IndustrialPage() {
   const [selectedId, setSelectedId] = useState(INDUSTRIAL_SERVICES[0].id);
   const activeItem =
     INDUSTRIAL_SERVICES.find((item) => item.id === selectedId) ?? INDUSTRIAL_SERVICES[0];
+  const activePhoto = PROJECTS.find((p) => p.id === activeItem.photoId)!;
 
   return (
     <div className="min-h-screen bg-[#070a0d] pt-28 pb-24 text-slate-100">
@@ -27,14 +26,14 @@ export function IndustrialPage() {
             </h1>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-400">
-            Interactive 3D engineering lab showcasing Disha EnCon&apos;s six industrial execution
-            capabilities—inspect structural bays, pipe racks, clarifiers, and pile foundations.
+            Six industrial capabilities, from machine and pile foundations to steel sheds, pipelines and
+            treatment plants. Select one to see the scope and specifications.
           </p>
         </div>
 
-        {/* Interactive 6-Module Lab */}
+        {/* Six industrial services */}
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-12">
-          {/* Left Module Switcher */}
+          {/* Left Service Switcher */}
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
             {INDUSTRIAL_SERVICES.map((item) => {
               const active = item.id === activeItem.id;
@@ -43,7 +42,6 @@ export function IndustrialPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedId(item.id)}
-                  data-cursor="LOAD 3D"
                   className={`rounded-2xl border p-5 text-left transition-all ${
                     active
                       ? 'border-amber-400 bg-gradient-to-r from-amber-500/15 to-transparent shadow-lg shadow-amber-500/10'
@@ -66,11 +64,9 @@ export function IndustrialPage() {
             })}
           </div>
 
-          {/* Right 3D Stage + Technical Specs */}
+          {/* Right Site Photo + Technical Specs */}
           <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-7">
-            <ScenePreview height="h-[380px] lg:h-[460px]" photo="/media/project9.webp">
-              <IndustrialLab3D item={activeItem} />
-            </ScenePreview>
+            <SitePhoto project={activePhoto} className="h-[300px] sm:h-[380px] lg:h-[460px]" />
 
             <div className="rounded-3xl border border-white/10 bg-[#0d1217] p-7">
               <div className="flex flex-wrap items-center justify-between gap-4">

@@ -1,16 +1,16 @@
-import { lazy, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight, Building2, Compass, Factory, HardHat, Layers, ShieldCheck } from 'lucide-react';
 import { COMPANY, PROJECTS, WHY_CHOOSE_PILLARS } from '../data/brochureData';
-import { ScenePreview } from '../components/ScenePreview';
-import { TiltSpotlightCard } from '../components/TiltSpotlightCard';
+import { SitePhoto } from '../components/SitePhoto';
+import { SpotlightCard } from '../components/SpotlightCard';
 import { Magnetic } from '../components/MagneticButton';
 
-const HeroDiorama3D = lazy(() => import('../components/three/HeroDiorama3D').then(module => ({ default: module.HeroDiorama3D })));
-
 gsap.registerPlugin(ScrollTrigger);
+
+const HERO_PHOTO = PROJECTS.find((p) => p.id === 11)!;
 
 export function HomePage() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -138,9 +138,7 @@ export function HomePage() {
           </div>
 
           <div className="hero-stagger lg:col-span-7">
-            <ScenePreview height="h-[440px] lg:h-[580px]" photo="/media/project11.webp">
-              <HeroDiorama3D />
-            </ScenePreview>
+            <SitePhoto project={HERO_PHOTO} className="h-[340px] sm:h-[440px] lg:h-[580px]" />
           </div>
         </div>
       </section>
@@ -170,7 +168,7 @@ export function HomePage() {
               const Icon = sec.icon;
               return (
                 <Link key={sec.code} to={sec.to}>
-                  <TiltSpotlightCard
+                  <SpotlightCard
                     cursorLabel="OPEN"
                     className="group h-full rounded-3xl border border-white/10 bg-[#131b21] p-7 hover:border-amber-400/50"
                   >
@@ -189,7 +187,7 @@ export function HomePage() {
                         Explore Division <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
                     </div>
-                  </TiltSpotlightCard>
+                  </SpotlightCard>
                 </Link>
               );
             })}
@@ -211,7 +209,7 @@ export function HomePage() {
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {WHY_CHOOSE_PILLARS.map((pillar) => (
-              <TiltSpotlightCard
+              <SpotlightCard
                 key={pillar.number}
                 spotlightColor={`${pillar.color}33`}
                 className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm hover:border-white/25"
@@ -229,7 +227,7 @@ export function HomePage() {
                   <h3 className="mt-5 font-display text-lg font-bold text-white">{pillar.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-400">{pillar.detail}</p>
                 </div>
-              </TiltSpotlightCard>
+              </SpotlightCard>
             ))}
           </div>
         </div>

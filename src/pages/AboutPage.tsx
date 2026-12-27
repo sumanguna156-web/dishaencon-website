@@ -1,15 +1,12 @@
-import { lazy, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Compass, Eye, Quote, Target } from 'lucide-react';
-import { COMPANY, CORE_VALUES } from '../data/brochureData';
-import { ScenePreview } from '../components/ScenePreview';
-import { TiltSpotlightCard } from '../components/TiltSpotlightCard';
+import { ArrowRight, CheckCircle2, Eye, Quote, Target } from 'lucide-react';
+import { COMPANY, CORE_VALUES, PROJECTS } from '../data/brochureData';
+import { SitePhoto } from '../components/SitePhoto';
+import { SpotlightCard } from '../components/SpotlightCard';
 
-const VisionPrism3D = lazy(() => import('../components/three/VisionPrism3D').then(module => ({ default: module.VisionPrism3D })));
+const ABOUT_PHOTO = PROJECTS.find((p) => p.id === 12)!;
 
 export function AboutPage() {
-  const [activeValueIdx, setActiveValueIdx] = useState(0);
-
   return (
     <div className="min-h-screen bg-[#f6f3ec] pt-28 text-slate-900">
       {/* Editorial Header */}
@@ -30,12 +27,7 @@ export function AboutPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <ScenePreview height="h-[340px] lg:h-[420px]" photo="/media/project12.webp">
-              <VisionPrism3D activeValueIndex={activeValueIdx} />
-            </ScenePreview>
-            <p className="mt-3 text-center font-mono-tech text-[11px] text-slate-500">
-              INTERACTIVE REFRACTIVE PRISM · CLICK ANY CORE VALUE BELOW TO ROTATE FACET
-            </p>
+            <SitePhoto project={ABOUT_PHOTO} className="h-[340px] lg:h-[420px]" />
           </div>
         </div>
       </section>
@@ -43,7 +35,7 @@ export function AboutPage() {
       {/* Vision & Mission Dual Cards */}
       <section className="border-y border-stone-300 bg-white/70 py-16">
         <div className="mx-auto grid max-w-7xl gap-6 px-6 md:grid-cols-2">
-          <TiltSpotlightCard
+          <SpotlightCard
             spotlightColor="rgba(245, 158, 11, 0.22)"
             className="rounded-3xl border border-amber-500/40 bg-gradient-to-br from-amber-50 to-white p-8 shadow-sm"
           >
@@ -56,9 +48,9 @@ export function AboutPage() {
                 “{COMPANY.vision}”
               </p>
             </div>
-          </TiltSpotlightCard>
+          </SpotlightCard>
 
-          <TiltSpotlightCard
+          <SpotlightCard
             spotlightColor="rgba(234, 88, 12, 0.2)"
             className="rounded-3xl border border-orange-500/35 bg-gradient-to-br from-orange-50 to-white p-8 shadow-sm"
           >
@@ -71,11 +63,11 @@ export function AboutPage() {
                 “{COMPANY.mission}”
               </p>
             </div>
-          </TiltSpotlightCard>
+          </SpotlightCard>
         </div>
       </section>
 
-      {/* 5 Core Values Interactive Selector */}
+      {/* 5 Core Values */}
       <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -86,44 +78,21 @@ export function AboutPage() {
               Five Core Values Driving Every Site
             </h2>
           </div>
-          <div className="inline-flex items-center gap-2 font-mono-tech text-xs text-slate-500">
-            <Compass className="h-4 w-4 text-amber-600" />
-            Click a card to orient the 3D Prism above
-          </div>
         </div>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {CORE_VALUES.map((val, idx) => {
-            const active = idx === activeValueIdx;
-            return (
-              <button
-                key={val.id}
-                type="button"
-                onClick={() => setActiveValueIdx(idx)}
-                data-cursor="ALIGN 3D"
-                className={`group rounded-2xl border p-5 text-left transition-all ${
-                  active
-                    ? 'border-amber-600 bg-slate-950 text-white shadow-xl shadow-amber-900/15'
-                    : 'border-stone-300 bg-white text-slate-900 hover:border-amber-500'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className={`font-mono-tech text-[10px] font-semibold uppercase ${
-                      active ? 'text-amber-400' : 'text-amber-700'
-                    }`}
-                  >
-                    0{idx + 1} · {val.metric}
-                  </span>
-                  <CheckCircle2 className={`h-4 w-4 ${active ? 'text-amber-400' : 'text-stone-400'}`} />
-                </div>
-                <h3 className="mt-4 font-display text-base font-bold">{val.title}</h3>
-                <p className={`mt-2 text-xs leading-relaxed ${active ? 'text-slate-300' : 'text-slate-600'}`}>
-                  {val.detail}
-                </p>
-              </button>
-            );
-          })}
+          {CORE_VALUES.map((val, idx) => (
+            <div key={val.id} className="rounded-2xl border border-stone-300 bg-white p-5 text-slate-900">
+              <div className="flex items-center justify-between">
+                <span className="font-mono-tech text-[10px] font-semibold text-amber-700 uppercase">
+                  0{idx + 1} · {val.metric}
+                </span>
+                <CheckCircle2 className="h-4 w-4 text-amber-600" />
+              </div>
+              <h3 className="mt-4 font-display text-base font-bold">{val.title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-slate-600">{val.detail}</p>
+            </div>
+          ))}
         </div>
       </section>
 

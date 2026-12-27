@@ -1,12 +1,12 @@
-import type { ExpertiseItem } from '../../data/brochureData';
+import type { ExpertiseItem } from '../data/brochureData';
 
-interface ExpertiseHex3DProps {
+interface ExpertiseGridProps {
   items: ExpertiseItem[];
   activeId: string;
   onSelect: (id: string) => void;
 }
 
-export function ExpertiseHex3D({ items, activeId, onSelect }: ExpertiseHex3DProps) {
+export function ExpertiseGrid({ items, activeId, onSelect }: ExpertiseGridProps) {
   return (
     <div className="expertise-grid">
       {items.map(item => (
